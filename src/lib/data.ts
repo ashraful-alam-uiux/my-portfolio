@@ -90,7 +90,7 @@ export const projects: Project[] = [
     process:
       "A dark-theme auth flow with purple gradients and wave dividers, designed as a complete sign-in and sign-up journey.",
     outcome:
-      "A focused, friendly entry point that keeps the form short and the next step obvious.",
+      "A focused, friendly entry point that keeps the form short and the next step obvious. Hover the preview to see both screens.",
     variant: "auth",
     accent: "#a78bfa",
   },

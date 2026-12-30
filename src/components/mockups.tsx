@@ -31,14 +31,26 @@ function BrowserChrome({ children }: { children: React.ReactNode }) {
   );
 }
 
-function LandingMockup({ accent }: { accent: string }) {
-  const src = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/projects/speak-like-a-ceo.jpg`;
+function DesignPreview({
+  accent,
+  file,
+  label,
+  alt,
+  durationClass,
+}: {
+  accent: string;
+  file: string;
+  label: string;
+  alt: string;
+  durationClass: string;
+}) {
+  const src = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/projects/${file}`;
   return (
     <a
       href={src}
       target="_blank"
       rel="noreferrer"
-      aria-label="View the full Speak Like a CEO landing page design"
+      aria-label={`View the full design: ${alt}`}
       className="block h-full"
     >
       <div className="flex h-full flex-col overflow-hidden rounded-xl border border-white/15 bg-[#17171a] shadow-2xl">
@@ -47,7 +59,7 @@ function LandingMockup({ accent }: { accent: string }) {
           <span className="h-2 w-2 rounded-full bg-white/25" />
           <span className="h-2 w-2 rounded-full bg-white/25" />
           <span className="ml-3 flex h-3.5 flex-1 items-center rounded bg-white/10 px-2 font-mono text-[8px] tracking-wider text-white/50">
-            speak-like-a-ceo — landing page
+            {label}
           </span>
           <span
             className="rounded-full px-2 py-0.5 text-[8px] font-bold text-black"
@@ -63,8 +75,8 @@ function LandingMockup({ accent }: { accent: string }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}
-            alt="Speak Like a CEO — full brand landing page design by Md. Ashraful Alam"
-            className="absolute top-0 left-0 w-full transition-transform duration-[14000ms] ease-linear group-hover:-translate-y-[calc(100%-150px)] motion-reduce:transition-none sm:group-hover:-translate-y-[calc(100%-285px)]"
+            alt={alt}
+            className={`absolute top-0 left-0 w-full transition-transform ${durationClass} ease-linear group-hover:-translate-y-[calc(100%-150px)] motion-reduce:transition-none sm:group-hover:-translate-y-[calc(100%-285px)]`}
             loading="lazy"
           />
           <span className="absolute right-2 bottom-2 rounded-full bg-black/70 px-2.5 py-1 font-mono text-[9px] tracking-wider text-white/85 uppercase backdrop-blur">
@@ -73,6 +85,18 @@ function LandingMockup({ accent }: { accent: string }) {
         </div>
       </div>
     </a>
+  );
+}
+
+function LandingMockup({ accent }: { accent: string }) {
+  return (
+    <DesignPreview
+      accent={accent}
+      file="speak-like-a-ceo.jpg"
+      label="speak-like-a-ceo — landing page"
+      alt="Speak Like a CEO — full brand landing page design by Md. Ashraful Alam"
+      durationClass="duration-[14000ms]"
+    />
   );
 }
 
@@ -208,65 +232,13 @@ function MobileMockup({ accent }: { accent: string }) {
 
 function AuthMockup({ accent }: { accent: string }) {
   return (
-    <div
-      className="relative flex h-full items-center justify-center overflow-hidden rounded-xl border border-white/15 shadow-2xl"
-      style={{
-        background:
-          "linear-gradient(160deg, #1b1035 0%, #12081f 55%, #0d0d12 100%)",
-      }}
-      aria-hidden
-    >
-      <svg
-        className="absolute inset-x-0 bottom-0 w-full opacity-60"
-        viewBox="0 0 400 120"
-        preserveAspectRatio="none"
-      >
-        <path
-          d="M0,70 C80,20 160,110 240,60 C320,15 370,60 400,45 L400,120 L0,120 Z"
-          fill={accent}
-          opacity="0.28"
-        />
-        <path
-          d="M0,90 C90,45 180,120 260,80 C330,45 375,80 400,70 L400,120 L0,120 Z"
-          fill={accent}
-          opacity="0.18"
-        />
-      </svg>
-      <div className="relative w-[62%] max-w-[240px] rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur">
-        <div
-          className="mb-3 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white"
-          style={{ background: `linear-gradient(135deg, ${accent}, #7c3aed)` }}
-        >
-          A
-        </div>
-        <Bar w="w-3/5" className="bg-white/85" h="h-2.5" />
-        <div className="mt-1.5 mb-4">
-          <Bar w="w-4/5" />
-        </div>
-        <div className="space-y-2.5">
-          <div className="rounded-lg border border-white/20 bg-black/25 px-2.5 py-2">
-            <Bar w="w-1/2" />
-          </div>
-          <div className="flex items-center justify-between rounded-lg border border-white/20 bg-black/25 px-2.5 py-2">
-            <div className="flex gap-1">
-              {[0, 1, 2, 3, 4, 5].map((i) => (
-                <span key={i} className="h-1.5 w-1.5 rounded-full bg-white/70" />
-              ))}
-            </div>
-            <span className="text-[8px] text-white/50">SHOW</span>
-          </div>
-        </div>
-        <div
-          className="mt-4 rounded-lg py-2 text-center text-[9px] font-bold tracking-wide text-white"
-          style={{ background: `linear-gradient(90deg, ${accent}, #7c3aed)` }}
-        >
-          SIGN IN
-        </div>
-        <p className="mt-3 text-center text-[8px] text-white/55">
-          New here? <span className="font-semibold text-white">Create account</span>
-        </p>
-      </div>
-    </div>
+    <DesignPreview
+      accent={accent}
+      file="sign-in-sign-up.jpg"
+      label="sign-in / sign-up — auth flow"
+      alt="Sign In and Sign Up screens — dark theme with purple waves, designed by Md. Ashraful Alam"
+      durationClass="duration-[7000ms]"
+    />
   );
 }
 
