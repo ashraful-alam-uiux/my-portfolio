@@ -141,8 +141,10 @@ function LandingMockup({ accent }: { accent: string }) {
                   : ""
               }
               aria-hidden={i !== 0}
-              className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${
-                i === active ? "opacity-100" : "opacity-0"
+              className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ease-out ${
+                i === active
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-10 opacity-0"
               }`}
               loading={i === 0 ? "eager" : "lazy"}
             />
