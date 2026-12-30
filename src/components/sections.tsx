@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import {
   experience,
-  process,
+  process as processSteps,
   profile,
   projects,
   services,
@@ -267,6 +267,18 @@ export function Work() {
                       </li>
                     ))}
                   </ul>
+
+                  {project.designFile && (
+                    <a
+                      href={`${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/projects/${project.designFile}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-6 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-black transition-transform hover:scale-[1.03]"
+                    >
+                      View full design
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
               </article>
             </Reveal>
@@ -335,7 +347,7 @@ export function Services() {
             </p>
           </Reveal>
           <ol className="mt-8 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-            {process.map((step, i) => (
+            {processSteps.map((step, i) => (
               <li key={step.step} className="bg-canvas p-7">
                 <Reveal delay={i * 0.1}>
                   <span className="font-display text-5xl font-bold text-outline">

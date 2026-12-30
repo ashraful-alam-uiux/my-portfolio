@@ -31,6 +31,7 @@ export type Project = {
   outcome: string;
   variant: "landing" | "commerce" | "mobile" | "auth";
   accent: string;
+  designFile?: string;
 };
 
 export const projects: Project[] = [
@@ -48,6 +49,7 @@ export const projects: Project[] = [
       "A complete conversion-focused landing page where the offer, the proof, and the enroll button are impossible to miss. Hover the preview to scroll the full design.",
     variant: "landing",
     accent: "#c8f31d",
+    designFile: "speak-like-a-ceo.jpg",
   },
   {
     index: "02",
@@ -93,6 +95,7 @@ export const projects: Project[] = [
       "A focused, friendly entry point that keeps the form short and the next step obvious. Hover the preview to see both screens.",
     variant: "auth",
     accent: "#a78bfa",
+    designFile: "sign-in-sign-up.jpg",
   },
 ];
 
