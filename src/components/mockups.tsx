@@ -91,7 +91,7 @@ function DesignPreview({
 
 function LandingMockup({ accent }: { accent: string }) {
   const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
-  const slides = [1, 2, 3, 4, 5, 6, 7].map(
+  const slides = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(
     (n) => `${base}/projects/speak-sections/${n}.jpg`,
   );
   const [active, setActive] = useState(0);
