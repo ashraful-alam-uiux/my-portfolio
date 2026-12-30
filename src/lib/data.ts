@@ -49,7 +49,7 @@ export const projects: Project[] = [
       "A complete conversion-focused landing page where the offer, the proof, and the enroll button are impossible to miss. The preview automatically cycles through every section of the design.",
     variant: "landing",
     accent: "#c8f31d",
-    designFile: "speak-like-a-ceo.jpg",
+    designFile: "speak-like-a-ceo.jpg?v=hd2",
   },
   {
     index: "02",
