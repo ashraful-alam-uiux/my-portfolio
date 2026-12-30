@@ -95,7 +95,7 @@ export const projects: Project[] = [
       "A focused, friendly entry point that keeps the form short and the next step obvious. Hover the preview to see both screens.",
     variant: "auth",
     accent: "#a78bfa",
-    designFile: "sign-in-sign-up.jpg",
+    designFile: "sign-in-sign-up.jpg?v=hd2",
   },
 ];
 
