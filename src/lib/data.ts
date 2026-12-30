@@ -46,7 +46,7 @@ export const projects: Project[] = [
     process:
       "Bold dark hero with a single call to action, then a 3-step journey, benefits, testimonials, pricing, FAQ, about, and contact — one story, top to bottom.",
     outcome:
-      "A complete conversion-focused landing page where the offer, the proof, and the enroll button are impossible to miss. Hover the preview to scroll the full design.",
+      "A complete conversion-focused landing page where the offer, the proof, and the enroll button are impossible to miss. The preview automatically cycles through every section of the design.",
     variant: "landing",
     accent: "#c8f31d",
     designFile: "speak-like-a-ceo.jpg",

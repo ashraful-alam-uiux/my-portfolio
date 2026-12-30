@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import type { Project } from "@/lib/data";
 
 /**
@@ -89,14 +90,80 @@ function DesignPreview({
 }
 
 function LandingMockup({ accent }: { accent: string }) {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  const slides = [1, 2, 3, 4, 5, 6, 7].map(
+    (n) => `${base}/projects/speak-sections/${n}.jpg`,
+  );
+  const [active, setActive] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = setInterval(
+      () => setActive((i) => (i + 1) % slides.length),
+      2600,
+    );
+    return () => clearInterval(id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   return (
-    <DesignPreview
-      accent={accent}
-      file="speak-like-a-ceo.jpg"
-      label="speak-like-a-ceo — landing page"
-      alt="Speak Like a CEO — full brand landing page design by Md. Ashraful Alam"
-      durationClass="duration-[14000ms]"
-    />
+    <a
+      href={`${base}/projects/speak-like-a-ceo.jpg`}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="View the full Speak Like a CEO landing page design"
+      className="block h-full"
+    >
+      <div className="flex h-full flex-col overflow-hidden rounded-xl border border-white/15 bg-[#17171a] shadow-2xl">
+        <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden>
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="ml-3 flex h-3.5 flex-1 items-center rounded bg-white/10 px-2 font-mono text-[8px] tracking-wider text-white/50">
+            speak-like-a-ceo — landing page
+          </span>
+          <span
+            className="rounded-full px-2 py-0.5 text-[8px] font-bold text-black"
+            style={{ background: accent }}
+          >
+            FULL DESIGN ↗
+          </span>
+        </div>
+        <div className="relative flex-1 overflow-hidden bg-black">
+          {slides.map((src, i) => (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img
+              key={src}
+              src={src}
+              alt={
+                i === 0
+                  ? "Speak Like a CEO — brand landing page design by Md. Ashraful Alam"
+                  : ""
+              }
+              aria-hidden={i !== 0}
+              className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-700 ${
+                i === active ? "opacity-100" : "opacity-0"
+              }`}
+              loading={i === 0 ? "eager" : "lazy"}
+            />
+          ))}
+          <span className="absolute right-2 bottom-2 rounded-full bg-black/70 px-2.5 py-1 font-mono text-[9px] tracking-wider text-white/85 uppercase backdrop-blur">
+            {active + 1} / {slides.length}
+          </span>
+          <span className="absolute bottom-2 left-2 flex gap-1" aria-hidden>
+            {slides.map((src, i) => (
+              <span
+                key={src}
+                className={`h-1.5 rounded-full transition-all duration-500 ${
+                  i === active ? "w-4" : "w-1.5 bg-white/40"
+                }`}
+                style={i === active ? { background: accent } : undefined}
+              />
+            ))}
+          </span>
+        </div>
+      </div>
+    </a>
   );
 }
 
