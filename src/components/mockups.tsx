@@ -32,64 +32,47 @@ function BrowserChrome({ children }: { children: React.ReactNode }) {
 }
 
 function LandingMockup({ accent }: { accent: string }) {
+  const src = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/projects/speak-like-a-ceo.jpg`;
   return (
-    <BrowserChrome>
-      <div className="flex items-center justify-between" aria-hidden>
-        <Bar w="w-10" className="bg-white/70" h="h-2" />
-        <div className="flex gap-2">
-          <Bar w="w-7" />
-          <Bar w="w-7" />
-          <Bar w="w-7" />
+    <a
+      href={src}
+      target="_blank"
+      rel="noreferrer"
+      aria-label="View the full Speak Like a CEO landing page design"
+      className="block h-full"
+    >
+      <div className="flex h-full flex-col overflow-hidden rounded-xl border border-white/15 bg-[#17171a] shadow-2xl">
+        <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden>
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="h-2 w-2 rounded-full bg-white/25" />
+          <span className="ml-3 flex h-3.5 flex-1 items-center rounded bg-white/10 px-2 font-mono text-[8px] tracking-wider text-white/50">
+            speak-like-a-ceo — landing page
+          </span>
+          <span
+            className="rounded-full px-2 py-0.5 text-[8px] font-bold text-black"
+            style={{ background: accent }}
+          >
+            FULL DESIGN ↗
+          </span>
         </div>
-        <span
-          className="rounded-full px-2.5 py-1 text-[8px] font-bold text-black"
-          style={{ background: accent }}
-        >
-          ENROLL NOW
-        </span>
-      </div>
-      <div className="mt-6 space-y-2" aria-hidden>
-        <Bar w="w-4/5" className="bg-white/85" h="h-3.5" />
-        <Bar w="w-3/5" className="bg-white/85" h="h-3.5" />
-        <Bar w="w-2/5" h="h-3.5" className="bg-white/40" />
-      </div>
-      <div className="mt-4 space-y-1.5" aria-hidden>
-        <Bar w="w-1/2" />
-        <Bar w="w-2/5" />
-      </div>
-      <div className="mt-5 flex items-center gap-3" aria-hidden>
-        <span
-          className="rounded-full px-3.5 py-1.5 text-[9px] font-bold text-black"
-          style={{ background: accent }}
-        >
-          GET STARTED →
-        </span>
-        <div className="flex -space-x-1.5">
-          {["#f0abfc", "#7dd3fc", "#fbbf24", "#a3e635"].map((c) => (
-            <span
-              key={c}
-              className="h-4 w-4 rounded-full border border-[#17171a]"
-              style={{ background: c }}
-            />
-          ))}
+        <div className="relative flex-1 overflow-hidden">
+          {/* Full-length design export from Adobe XD. Hovering the card
+              slowly scrolls through the whole page; clicking opens the
+              full-size image. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={src}
+            alt="Speak Like a CEO — full brand landing page design by Md. Ashraful Alam"
+            className="absolute top-0 left-0 w-full transition-transform duration-[14000ms] ease-linear group-hover:-translate-y-[calc(100%-150px)] motion-reduce:transition-none sm:group-hover:-translate-y-[calc(100%-285px)]"
+            loading="lazy"
+          />
+          <span className="absolute right-2 bottom-2 rounded-full bg-black/70 px-2.5 py-1 font-mono text-[9px] tracking-wider text-white/85 uppercase backdrop-blur">
+            Hover to scroll
+          </span>
         </div>
-        <Bar w="w-14" />
       </div>
-      <div className="mt-6 grid grid-cols-3 gap-2" aria-hidden>
-        {[0, 1, 2].map((i) => (
-          <div key={i} className="rounded-lg border border-white/10 bg-white/5 p-2.5">
-            <div
-              className="mb-2 h-4 w-4 rounded"
-              style={{ background: i === 1 ? accent : "rgba(255,255,255,0.25)" }}
-            />
-            <Bar w="w-4/5" />
-            <div className="mt-1.5">
-              <Bar w="w-3/5" />
-            </div>
-          </div>
-        ))}
-      </div>
-    </BrowserChrome>
+    </a>
   );
 }
 

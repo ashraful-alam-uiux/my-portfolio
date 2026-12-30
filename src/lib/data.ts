@@ -36,16 +36,16 @@ export type Project = {
 export const projects: Project[] = [
   {
     index: "01",
-    title: "Brand Landing Pages",
-    category: "Landing Page UI Design",
+    title: "Speak Like a CEO",
+    category: "Brand Landing Page",
     year: "2026",
-    tools: ["Figma", "Adobe XD"],
+    tools: ["Adobe XD", "Landing Page UI", "Visual Design"],
     problem:
-      "Brands needed pages that present a product clearly and move a visitor to one action — without clutter.",
+      "A business-English coaching brand needed one page that explains the program and moves busy professionals to enroll — without clutter.",
     process:
-      "Strong hero hierarchy, simple navigation, social proof, pricing and FAQ sections, with a single repeated call to action.",
+      "Bold dark hero with a single call to action, then a 3-step journey, benefits, testimonials, pricing, FAQ, about, and contact — one story, top to bottom.",
     outcome:
-      "Modern, conversion-focused layouts that keep the brand story and the buy button impossible to miss.",
+      "A complete conversion-focused landing page where the offer, the proof, and the enroll button are impossible to miss. Hover the preview to scroll the full design.",
     variant: "landing",
     accent: "#c8f31d",
   },
