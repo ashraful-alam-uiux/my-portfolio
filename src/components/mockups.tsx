@@ -1,0 +1,301 @@
+import type { Project } from "@/lib/data";
+
+/**
+ * Intentional CSS/SVG interface mockups — no stock photos, no fake
+ * screenshots. Each variant sketches the kind of interface designed.
+ */
+
+function Bar({
+  w,
+  className = "bg-white/25",
+  h = "h-1.5",
+}: {
+  w: string;
+  className?: string;
+  h?: string;
+}) {
+  return <div className={`${h} ${w} rounded-full ${className}`} aria-hidden />;
+}
+
+function BrowserChrome({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex h-full flex-col overflow-hidden rounded-xl border border-white/15 bg-[#17171a] shadow-2xl">
+      <div className="flex items-center gap-1.5 border-b border-white/10 px-3 py-2" aria-hidden>
+        <span className="h-2 w-2 rounded-full bg-white/25" />
+        <span className="h-2 w-2 rounded-full bg-white/25" />
+        <span className="h-2 w-2 rounded-full bg-white/25" />
+        <span className="ml-3 h-3.5 flex-1 rounded bg-white/10" />
+      </div>
+      <div className="flex-1 p-4">{children}</div>
+    </div>
+  );
+}
+
+function LandingMockup({ accent }: { accent: string }) {
+  return (
+    <BrowserChrome>
+      <div className="flex items-center justify-between" aria-hidden>
+        <Bar w="w-10" className="bg-white/70" h="h-2" />
+        <div className="flex gap-2">
+          <Bar w="w-7" />
+          <Bar w="w-7" />
+          <Bar w="w-7" />
+        </div>
+        <span
+          className="rounded-full px-2.5 py-1 text-[8px] font-bold text-black"
+          style={{ background: accent }}
+        >
+          ENROLL NOW
+        </span>
+      </div>
+      <div className="mt-6 space-y-2" aria-hidden>
+        <Bar w="w-4/5" className="bg-white/85" h="h-3.5" />
+        <Bar w="w-3/5" className="bg-white/85" h="h-3.5" />
+        <Bar w="w-2/5" h="h-3.5" className="bg-white/40" />
+      </div>
+      <div className="mt-4 space-y-1.5" aria-hidden>
+        <Bar w="w-1/2" />
+        <Bar w="w-2/5" />
+      </div>
+      <div className="mt-5 flex items-center gap-3" aria-hidden>
+        <span
+          className="rounded-full px-3.5 py-1.5 text-[9px] font-bold text-black"
+          style={{ background: accent }}
+        >
+          GET STARTED →
+        </span>
+        <div className="flex -space-x-1.5">
+          {["#f0abfc", "#7dd3fc", "#fbbf24", "#a3e635"].map((c) => (
+            <span
+              key={c}
+              className="h-4 w-4 rounded-full border border-[#17171a]"
+              style={{ background: c }}
+            />
+          ))}
+        </div>
+        <Bar w="w-14" />
+      </div>
+      <div className="mt-6 grid grid-cols-3 gap-2" aria-hidden>
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="rounded-lg border border-white/10 bg-white/5 p-2.5">
+            <div
+              className="mb-2 h-4 w-4 rounded"
+              style={{ background: i === 1 ? accent : "rgba(255,255,255,0.25)" }}
+            />
+            <Bar w="w-4/5" />
+            <div className="mt-1.5">
+              <Bar w="w-3/5" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </BrowserChrome>
+  );
+}
+
+function CommerceMockup({ accent }: { accent: string }) {
+  const tiles = ["#1e293b", "#312e2b", "#1c2b26", "#2b2135", "#26221a", "#1a2634"];
+  return (
+    <BrowserChrome>
+      <div className="flex items-center justify-between" aria-hidden>
+        <Bar w="w-12" className="bg-white/70" h="h-2" />
+        <div className="flex h-5 w-32 items-center rounded-full border border-white/15 px-2">
+          <Bar w="w-10" />
+        </div>
+        <span
+          className="flex h-5 w-5 items-center justify-center rounded-full text-[9px] font-bold text-black"
+          style={{ background: accent }}
+        >
+          3
+        </span>
+      </div>
+      <div className="mt-4 flex gap-1.5" aria-hidden>
+        {["All", "New", "Sale", "Best"].map((t, i) => (
+          <span
+            key={t}
+            className={`rounded-full px-2.5 py-1 text-[8px] font-semibold ${
+              i === 0 ? "text-black" : "border border-white/15 text-white/60"
+            }`}
+            style={i === 0 ? { background: accent } : undefined}
+          >
+            {t}
+          </span>
+        ))}
+      </div>
+      <div className="mt-4 grid grid-cols-3 gap-2.5" aria-hidden>
+        {tiles.map((c, i) => (
+          <div key={i}>
+            <div
+              className="relative aspect-[4/3] rounded-lg"
+              style={{ background: `linear-gradient(140deg, ${c}, #17171a)` }}
+            >
+              <span className="absolute top-1.5 left-1.5 h-2.5 w-2.5 rounded-full bg-white/30" />
+              {i === 1 && (
+                <span
+                  className="absolute right-1.5 bottom-1.5 rounded px-1 text-[7px] font-bold text-black"
+                  style={{ background: accent }}
+                >
+                  -20%
+                </span>
+              )}
+            </div>
+            <div className="mt-1.5">
+              <Bar w="w-4/5" />
+            </div>
+            <div className="mt-1 flex items-center justify-between">
+              <Bar w="w-6" className="bg-white/60" />
+              <span
+                className="rounded px-1.5 py-0.5 text-[7px] font-bold text-black"
+                style={{ background: accent }}
+              >
+                ADD
+              </span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </BrowserChrome>
+  );
+}
+
+function MobileMockup({ accent }: { accent: string }) {
+  return (
+    <div className="flex h-full items-center justify-center gap-4" aria-hidden>
+      {[0, 1].map((phone) => (
+        <div
+          key={phone}
+          className={`w-[38%] max-w-[150px] rounded-[1.6rem] border border-white/20 bg-[#17171a] p-2.5 shadow-2xl ${
+            phone === 1 ? "mt-10 hidden sm:block" : ""
+          }`}
+        >
+          <div className="mx-auto mb-3 h-1 w-10 rounded-full bg-white/25" />
+          {phone === 0 ? (
+            <div className="space-y-2.5 px-1">
+              <Bar w="w-3/5" className="bg-white/80" h="h-2.5" />
+              <Bar w="w-2/5" />
+              <div
+                className="rounded-xl p-2.5"
+                style={{ background: `linear-gradient(135deg, ${accent}33, transparent)` }}
+              >
+                <Bar w="w-1/2" className="bg-white/60" />
+                <div className="mt-2">
+                  <Bar w="w-3/4" className="bg-white/85" h="h-2.5" />
+                </div>
+              </div>
+              {[0, 1, 2].map((i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <span className="h-6 w-6 shrink-0 rounded-lg bg-white/12" />
+                  <div className="flex-1 space-y-1">
+                    <Bar w="w-4/5" />
+                    <Bar w="w-3/5" />
+                  </div>
+                </div>
+              ))}
+              <div
+                className="rounded-full py-1.5 text-center text-[8px] font-bold text-black"
+                style={{ background: accent }}
+              >
+                CONTINUE
+              </div>
+            </div>
+          ) : (
+            <div className="space-y-2.5 px-1">
+              <div className="aspect-square rounded-xl bg-gradient-to-br from-fuchsia-400/40 via-purple-500/25 to-transparent" />
+              <Bar w="w-4/5" className="bg-white/80" h="h-2.5" />
+              <Bar w="w-3/5" />
+              <Bar w="w-2/3" />
+              <div className="flex gap-1.5 pt-1">
+                <span className="flex-1 rounded-full border border-white/20 py-1.5 text-center text-[8px] font-semibold text-white/70">
+                  SAVE
+                </span>
+                <span
+                  className="flex-1 rounded-full py-1.5 text-center text-[8px] font-bold text-black"
+                  style={{ background: accent }}
+                >
+                  BOOK
+                </span>
+              </div>
+            </div>
+          )}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function AuthMockup({ accent }: { accent: string }) {
+  return (
+    <div
+      className="relative flex h-full items-center justify-center overflow-hidden rounded-xl border border-white/15 shadow-2xl"
+      style={{
+        background:
+          "linear-gradient(160deg, #1b1035 0%, #12081f 55%, #0d0d12 100%)",
+      }}
+      aria-hidden
+    >
+      <svg
+        className="absolute inset-x-0 bottom-0 w-full opacity-60"
+        viewBox="0 0 400 120"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0,70 C80,20 160,110 240,60 C320,15 370,60 400,45 L400,120 L0,120 Z"
+          fill={accent}
+          opacity="0.28"
+        />
+        <path
+          d="M0,90 C90,45 180,120 260,80 C330,45 375,80 400,70 L400,120 L0,120 Z"
+          fill={accent}
+          opacity="0.18"
+        />
+      </svg>
+      <div className="relative w-[62%] max-w-[240px] rounded-2xl border border-white/15 bg-white/[0.06] p-4 backdrop-blur">
+        <div
+          className="mb-3 flex h-8 w-8 items-center justify-center rounded-full text-xs font-bold text-white"
+          style={{ background: `linear-gradient(135deg, ${accent}, #7c3aed)` }}
+        >
+          A
+        </div>
+        <Bar w="w-3/5" className="bg-white/85" h="h-2.5" />
+        <div className="mt-1.5 mb-4">
+          <Bar w="w-4/5" />
+        </div>
+        <div className="space-y-2.5">
+          <div className="rounded-lg border border-white/20 bg-black/25 px-2.5 py-2">
+            <Bar w="w-1/2" />
+          </div>
+          <div className="flex items-center justify-between rounded-lg border border-white/20 bg-black/25 px-2.5 py-2">
+            <div className="flex gap-1">
+              {[0, 1, 2, 3, 4, 5].map((i) => (
+                <span key={i} className="h-1.5 w-1.5 rounded-full bg-white/70" />
+              ))}
+            </div>
+            <span className="text-[8px] text-white/50">SHOW</span>
+          </div>
+        </div>
+        <div
+          className="mt-4 rounded-lg py-2 text-center text-[9px] font-bold tracking-wide text-white"
+          style={{ background: `linear-gradient(90deg, ${accent}, #7c3aed)` }}
+        >
+          SIGN IN
+        </div>
+        <p className="mt-3 text-center text-[8px] text-white/55">
+          New here? <span className="font-semibold text-white">Create account</span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
+export function ProjectMockup({ project }: { project: Project }) {
+  switch (project.variant) {
+    case "landing":
+      return <LandingMockup accent={project.accent} />;
+    case "commerce":
+      return <CommerceMockup accent={project.accent} />;
+    case "mobile":
+      return <MobileMockup accent={project.accent} />;
+    case "auth":
+      return <AuthMockup accent={project.accent} />;
+  }
+}
