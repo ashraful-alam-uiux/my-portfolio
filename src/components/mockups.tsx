@@ -108,7 +108,7 @@ function LandingMockup({ accent }: { accent: string }) {
 
   return (
     <a
-      href={`${base}/projects/speak-like-a-ceo.jpg`}
+      href={`${base}/projects/speak-like-a-ceo.jpg?v=hd2`}
       target="_blank"
       rel="noreferrer"
       aria-label="View the full Speak Like a CEO landing page design"
